@@ -1,7 +1,7 @@
 title: MiniMotive
 lang: ru
 url: https://vasiliy-mazaev.github.io
-theme: minima
+timezone: Asia/Krasnoyarsk
 collections:
   articles:
     output: true
