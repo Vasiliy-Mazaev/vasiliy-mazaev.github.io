@@ -1,18 +1,15 @@
-# _config.yml
-
-title: "MiniMotive"
-description: "Всегда собирал модели, теперь решил еще и писать об этом заметки в сети."
-baseurl: "" # для github.io
-url: "https://vasiliy-mazaev.github.io"
-email: vasiliy.mazaev@yandex.ru
-
-theme: minima
-plugins:
-  - jekyll-feed
-
+title: MiniMotive
 lang: ru
-
+url: https://vasiliy-mazaev.github.io
+theme: minima
 collections:
   articles:
     output: true
-    permalink: /articles/:path/
+  models:
+    output: true
+exclude:
+  - README.md
+  - CODEX.md
+  - _models/template-model.md
+  - Gemfile
+  - Gemfile.lock
