@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<h2>Записи блога</h2>
+{% for post in site.posts %}
+<article class="post-card">
+  <div class="summary">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    <p>{{ post.excerpt | strip_html | escape }}</p>
+    <a class="read" href="{{ post.url | relative_url }}">Читать запись <span aria-hidden="true">→</span></a>
+  </div>
+  {% assign picture = post.content | first_post_image %}
+  {% if picture %}
+  <a class="picture" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}">
+    <img src="{{ post.url | relative_url | post_image_url: picture | escape }}" alt="">
+  </a>
+  {% endif %}
+</article>
+{% else %}
+<p>Опубликованных записей пока нет.</p>
+{% endfor %}

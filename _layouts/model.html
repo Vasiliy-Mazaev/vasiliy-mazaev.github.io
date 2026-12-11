@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<article class="post model">
+  <a href="{{ '/models/' | relative_url }}">← Все модели</a>
+  {% comment %}Для заметок без даты Jekyll подставляет время сборки.{% endcomment %}
+  {% if page.date and page.date != site.time %}
+  {% assign months = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря" | split: " " %}
+  {% assign month = page.date | date: "%m" | minus: 1 %}
+  <p><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d' }} {{ months[month] }} {{ page.date | date: '%Y' }}</time></p>
+  {% endif %}
+  {% assign body = content | strip %}
+  {% assign opening = body | slice: 0, 3 %}
+  {% unless opening == '<h1' %}
+  <h1>{{ page.title | escape }}</h1>
+  {% endunless %}
+  {{ body }}
+
+  {% if page.scale or page.manufacturer or page.kit_number or page.paints %}
+  <section class="model-details">
+    <h2>О модели</h2>
+    <dl>
+      {% if page.scale %}<dt>Масштаб</dt><dd>{{ page.scale | escape }}</dd>{% endif %}
+      {% if page.manufacturer %}<dt>Производитель</dt><dd>{{ page.manufacturer | escape }}</dd>{% endif %}
+      {% if page.kit_number %}<dt>Артикул</dt><dd>{{ page.kit_number | escape }}</dd>{% endif %}
+      {% if page.paints %}<dt>Краски</dt><dd>{{ page.paints | join: ', ' | escape }}</dd>{% endif %}
+    </dl>
+  </section>
+  {% endif %}
+</article>

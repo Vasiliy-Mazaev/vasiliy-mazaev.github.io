@@ -9,6 +9,12 @@ collections:
     output: true
   models:
     output: true
+defaults:
+  - scope:
+      path: ""
+      type: models
+    values:
+      layout: model
 exclude:
   - README.md
   - CODEX.md

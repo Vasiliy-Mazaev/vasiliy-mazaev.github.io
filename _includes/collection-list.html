@@ -1,0 +1,13 @@
+<section class="collection-list">
+  <h1>{{ include.heading }}</h1>
+  {% assign entries = include.entries | where_exp: "entry", "entry.published != false" | sort: "title" %}
+  {% if entries.size > 0 %}
+  <ul>
+    {% for entry in entries %}
+    <li><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>{{ include.empty }}</p>
+  {% endif %}
+</section>
