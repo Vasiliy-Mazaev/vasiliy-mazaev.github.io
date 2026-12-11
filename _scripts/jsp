@@ -1,0 +1,29 @@
+#!/bin/bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+project_dir=$(pwd -P)
+remote=$(git remote get-url --push origin)
+temp_dir=$(mktemp -d)
+trap 'rm -rf -- "$temp_dir"' EXIT
+
+# Начинаем с текущей версии pages. Обычный push обнаружит параллельную публикацию.
+git clone --quiet --single-branch --branch pages "$remote" "$temp_dir/pages"
+bundle exec jekyll build --destination "$temp_dir/site"
+test -s "$temp_dir/site/index.html" || { echo "В сборке отсутствует главная страница." >&2; exit 1; }
+
+rsync -a --delete --exclude='/.git' "$temp_dir/site/" "$temp_dir/pages/"
+cd "$temp_dir/pages"
+touch .nojekyll
+git add -A
+if git diff --cached --quiet; then
+  echo "Сборка совпадает с веткой pages."
+  exit 0
+fi
+
+# Используем ту же подпись автора, что и в основном репозитории.
+git -c user.name="$(git -C "$project_dir" config user.name)" \
+    -c user.email="$(git -C "$project_dir" config user.email)" \
+    commit -qm "Опубликовать MiniMotive"
+git push origin HEAD:refs/heads/pages
+echo "Сборка отправлена в pages: $(git rev-parse --short HEAD)."
