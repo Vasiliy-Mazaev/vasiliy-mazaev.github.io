@@ -96,6 +96,15 @@ h1, .entry > h2 {
 .entry + .entry { margin-top: 3.5rem; border-top: 4px double var(--rule); padding-top: 3rem; }
 p { margin: 0 0 1em; }
 main img { display: block; width: 100%; height: auto; margin: 1.5em auto; }
+.post .paint-swatch {
+  display: inline-block;
+  font: 2.25em/1 Arial, sans-serif;
+  width: 1em;
+  text-align: center;
+  vertical-align: middle;
+  margin-right: .1em;
+  -webkit-text-stroke: .7px #7779;
+}
 main :is(ul,ol) { padding-left: 1.5em; }
 li + li { margin-top: .5em; }
 li::marker { color: var(--red); }
